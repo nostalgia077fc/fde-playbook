@@ -1,0 +1,66 @@
+
+ RUN  v3.2.7 .
+
+ ✓ tests/random-ops.test.ts > 1500 步随机操作后，库存不变式始终成立 4396ms
+ ✓ tests/orders.test.ts > 正常流程 > 登记 → 确认 → 备货 → 发货：占用兑现为出库 27ms
+ ✓ tests/orders.test.ts > 防超卖（访谈纪要第 5 节） > 清洁剂 18 箱，已承诺 12 箱，另一客户要 8 箱 → 进入等待补货并提示缺货 18ms
+ ✓ tests/orders.test.ts > 防超卖（访谈纪要第 5 节） > 多商品订单全有或全无：一个商品不够，其他商品也不占用 14ms
+ ✓ tests/orders.test.ts > 防超卖（访谈纪要第 5 节） > 到货后，等待补货的订单可以重新确认 16ms
+ ✓ tests/orders.test.ts > 释放时机 > 取消已确认订单 → 释放占用（12/9 决定） 17ms
+ ✓ tests/orders.test.ts > 释放时机 > 已确认订单减量 → 释放差额 18ms
+ ✓ tests/orders.test.ts > 释放时机 > 已确认订单加量但库存不够 → 拒绝修改，订单和占用保持原样（12/9 决定） 20ms
+ ✓ tests/orders.test.ts > 释放时机 > 已确认 → 等待补货（手动）：仅销售、必须写原因、释放全部占用（12/9 决定） 20ms
+ ✓ tests/orders.test.ts > 防止按旧单 / 已取消订单发货 > 备货中被修改 → 未确认不能发货 → 旧拣货单不能发货 → 用新版本发货 25ms
+ ✓ tests/orders.test.ts > 防止按旧单 / 已取消订单发货 > 备货中被取消 → 释放占用、标记需仓库确认、不能发货 23ms
+ ✓ tests/orders.test.ts > 防止按旧单 / 已取消订单发货 > 已发货订单不能修改或取消 22ms
+ ✓ tests/orders.test.ts > 权限与库存操作 > 仓库人员不能确认订单 19ms
+ ✓ tests/orders.test.ts > 权限与库存操作 > 管理者只能查看，不能直接操作订单（12/10 决定 03） 17ms
+ ✓ tests/orders.test.ts > 权限与库存操作 > 每次操作都留下履历 18ms
+ ✓ tests/orders.test.ts > 12/10 决定 02：损坏与履约缺口 > 损坏如实登记，即使实物少于已承诺；列出受影响订单，不自动取消 22ms
+ ✓ tests/orders.test.ts > 12/10 决定 02：损坏与履约缺口 > 有缺口时：新订单不能确认；销售转回入荷待ち后缺口消失 24ms
+ ✓ tests/orders.test.ts > 12/10 决定 02：损坏与履约缺口 > 发货时检查实物：实物不够这一单就拒绝发货 23ms
+ ✓ tests/orders.test.ts > 12/10 决定 02：损坏与履约缺口 > 损坏不能超过实物；盘点也可能造成缺口并提示 21ms
+ ✓ tests/orders.test.ts > 12/10 决定 02：损坏与履约缺口 > 库存流水记录变动前后的实物数量 19ms
+ ✓ tests/orders.test.ts > 12/10 决定 04：单价 > 销售可改单价并留履历；标准价调整不影响已登记订单 22ms
+ ✓ tests/orders.test.ts > 12/10 决定 04：单价 > 单价必须是 0 以上的整数 18ms
+ ✓ tests/orders.test.ts > 12/11：备货中因客户延期转回入荷待ち > 释放占用、标记需仓库确认；确认棚戻し前，重新确认后也不能开始备货 31ms
+ ✓ tests/import.test.ts > 正常导入 > 商品・顾客新建，初始库存以入荷流水登记 80ms
+ ✓ tests/import.test.ts > 正常导入 > 重复执行同一文件：库存不翻倍，也不新增流水 32ms
+ ✓ tests/import.test.ts > 正常导入 > 盘点数改了再执行：只调整差额（棚卸调整），结果等于文件里的数 208ms
+ ✓ tests/import.test.ts > 异常数据（客户期望） > 商品编号重复 → 提示错误（指出两行） 82ms
+ ✓ tests/import.test.ts > 异常数据（客户期望） > 库存为负 → 拒绝导入 52ms
+ ✓ tests/import.test.ts > 异常数据（客户期望） > 必填为空 → 指出对应行和列 71ms
+ ✓ tests/import.test.ts > 异常数据（客户期望） > 小数、文字 → 指出行号 25ms
+ ✓ tests/import.test.ts > 异常数据（客户期望） > 有一行错误 → 整个文件都不导入（全有或全无） 29ms
+ ✓ tests/import.test.ts > 异常数据（客户期望） > 不是 Excel 文件 → 提示 15ms
+ ✓ tests/import.test.ts > 异常数据（客户期望） > 已有订单（运营已开始）→ 拒绝初始化 56ms
+ ✓ tests/import.test.ts > 异常数据（客户期望） > 只有库存担当能执行 21ms
+ ✓ tests/concurrency.test.ts > 并发确认 > 清洁剂 18 箱，两人同时确认 12 箱和 8 箱 → 只有一单成功 30ms
+ ✓ tests/concurrency.test.ts > 并发确认 > 10 张订单各 5 箱同时确认，库存 18 → 恰好 3 单成功 45ms
+ ✓ tests/concurrency.test.ts > 并发确认 > 同一订单被两人同时确认 → 只占用一次，另一人收到版本冲突 19ms
+ ✓ tests/concurrency.test.ts > 重复发货（验收 A07） > 同一张拣货单发两次（例如网络超时后重按）→ 第二次被拒绝，库存只扣一次 22ms
+ ✓ tests/concurrency.test.ts > 重复发货（验收 A07） > 两名仓库人员同时点发货 → 只有一人成功，库存只扣一次 98ms
+ ✓ tests/concurrency.test.ts > 重复发货（验收 A07） > 已取消的订单不能发货（验收 A06） 270ms
+ ✓ tests/acceptance.test.ts > 12/11 连续业务验收样例 > 普通损坏（15 箱，12/11 保留为普通损坏测试）：全程走通，不产生缺口 50ms
+ ✓ tests/acceptance.test.ts > 12/11 连续业务验收样例 > 正式验收剧本（损坏 21 箱，12/11 决定）：缺口 1 箱，列出山田飲食，由销售决定 40ms
+ ✓ tests/maintenance.test.ts > 备份文件 > 同一分钟内连续备份：每次都生成新文件，不报错也不覆盖 12ms
+ ✓ tests/maintenance.test.ts > 备份文件 > 旧文件被清理后不重用它的序号，否则新备份会被当成最旧的 4ms
+ ✓ tests/maintenance.test.ts > 备份文件 > 清理用的排序：按时间和序号从旧到新，不包含带标签的备份 9ms
+ ✓ tests/demo.test.ts > 演示数据的日期对齐 > 生成当周：不平移 2ms
+ ✓ tests/demo.test.ts > 演示数据的日期对齐 > 周末用周一快照，对齐到下周一 0ms
+ ✓ tests/demo.test.ts > 演示数据的日期对齐 > 任何一天：平移量都是整周，且快照星期与当天一致 7ms
+ ✓ tests/security.test.ts > R03 初始化（seed）的安全判断 > 空数据库：任何环境都允许初始化 1ms
+ ✓ tests/security.test.ts > R03 初始化（seed）的安全判断 > 已有订单、未加 --reset：拒绝 0ms
+ ✓ tests/security.test.ts > R03 初始化（seed）的安全判断 > 已有订单、生产环境：即使加 --reset 也拒绝 0ms
+ ✓ tests/security.test.ts > R03 初始化（seed）的安全判断 > 已有订单、演示环境、加 --reset：允许（调用方先备份） 0ms
+ ✓ tests/security.test.ts > R04 登录失败次数限制 > 同一 ID 连续失败 5 次后锁定，15 分钟后解除 0ms
+ ✓ tests/security.test.ts > R04 登录失败次数限制 > 登录成功清除该 ID 的失败计数 0ms
+ ✓ tests/security.test.ts > R04 登录失败次数限制 > 失败分散在窗口之外时不累计 0ms
+ ✓ tests/security.test.ts > R04 登录失败次数限制 > 同一 IP 换着 ID 试，累计 20 次后该 IP 被锁 0ms
+ ✓ tests/security.test.ts > R04 登录失败次数限制 > 不存在的 ID 也同样锁定（不能借此判断账号是否存在） 0ms
+
+ Test Files  8 passed (8)
+      Tests  57 passed (57)
+   Start at  17:19:07
+   Duration  9.31s (transform 124ms, setup 0ms, collect 410ms, tests 6.14s, environment 1ms, prepare 312ms)
+

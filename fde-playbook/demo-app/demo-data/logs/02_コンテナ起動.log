@@ -1,0 +1,12 @@
+[demo] デモデータを読み込みました：3-wed.db（日付を 0 日ずらしました）
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": SQLite database "towa.db" at "file:/data/towa.db?connection_limit=1"
+
+The database is already in sync with the Prisma schema.
+
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3000
+   - Network:      http://172.19.0.2:3000
+
+ ✓ Starting...
+ ✓ Ready in 308ms

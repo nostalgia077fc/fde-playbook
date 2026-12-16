@@ -1,0 +1,45 @@
+# 演示系统：docker compose up -d --build 之后打开 http://127.0.0.1:8090
+#
+#   docker compose logs -f app      查看日志
+#   docker compose down             停止（保留数据）
+#   docker compose down -v          停止并清空数据，下次启动恢复成初始演示数据
+#
+# 演示账号的密码是公开的，所以只监听 127.0.0.1。不要改成 0.0.0.0，也不要录入真实数据。
+# 端口被占用时：DEMO_PORT=9000 docker compose up -d（Windows 可在本目录建 .env，写一行 DEMO_PORT=9000）
+
+name: towa-demo
+
+services:
+  app:
+    build: .
+    image: towa-demo:latest
+    environment:
+      DEMO_MODE: "1"
+      TZ: Asia/Tokyo
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8090}:3000"
+    volumes:
+      - demo-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  # 定时备份：启动时一次，之后每 24 小时一次，保留最新 7 份
+  backup:
+    image: towa-demo:latest
+    environment:
+      TZ: Asia/Tokyo
+      BACKUP_INTERVAL_HOURS: "24"
+      BACKUP_KEEP: "7"
+    volumes:
+      - demo-data:/data
+    depends_on:
+      app:
+        condition: service_healthy
+    command: ["scripts/backup-loop.sh"]
+
+volumes:
+  demo-data:

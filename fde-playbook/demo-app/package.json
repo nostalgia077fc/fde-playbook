@@ -1,0 +1,49 @@
+{
+  "name": "towa-oms",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:push": "prisma db push",
+    "db:seed": "tsx --env-file-if-exists=.env prisma/seed.ts",
+    "db:import": "tsx --env-file-if-exists=.env scripts/import.ts",
+    "import:template": "tsx scripts/make-templates.ts",
+    "db:backup": "tsx --env-file-if-exists=.env scripts/db-tools.ts backup",
+    "db:restore": "tsx --env-file-if-exists=.env scripts/db-tools.ts restore",
+    "db:export": "tsx --env-file-if-exists=.env scripts/db-tools.ts export",
+    "db:check": "tsx --env-file-if-exists=.env scripts/db-tools.ts check",
+    "db:passwd": "tsx --env-file-if-exists=.env scripts/db-tools.ts passwd",
+    "acceptance:evidence": "tsx --env-file-if-exists=.env scripts/acceptance-run.ts",
+    "demo:setup": "tsx scripts/demo-setup.ts",
+    "demo:build-data": "sh scripts/build-demo-data.sh",
+    "db:simulate": "tsx --env-file-if-exists=.env scripts/simulate-history.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "exceljs": "^4.4.0",
+    "next": "15.5.29",
+    "prisma": "^6.19.3",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "server-only": "^0.0.1",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^3.2.7"
+  }
+}

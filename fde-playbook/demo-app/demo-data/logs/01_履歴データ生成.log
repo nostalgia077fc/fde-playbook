@@ -1,0 +1,135 @@
+===== 1-mon.db（2026-12-14 朝の状態）=====
+期間 2026-09-01 〜 2026-12-11（seed 20261213）
+注文: {
+  BACKORDER: 3,
+  CANCELLED: 37,
+  CONFIRMED: 25,
+  PENDING: 2,
+  PICKING: 9,
+  SHIPPED: 735
+}
+履歴: {
+  BACKORDERED: 25,
+  CANCELLED: 37,
+  CHANGE_ACKED: 42,
+  CONFIRMED: 800,
+  CREATED: 811,
+  MODIFIED: 126,
+  PICKING_STARTED: 757,
+  SHIPPED: 735
+}
+在庫履歴: { ADJUST: 13, DAMAGE: 15, RECEIVE: 124, SHIP: 1815 }
+増量修正の拒否（在庫不足）: 0 ／ 再確定で在庫不足のまま: 42
+期末の欠損: P013 欠損3 ／ 未着の発注: 10 件
+パスワードを引き継いだアカウント: 0
+不変条件：異常なし
+在庫自己点検：異常なし（引当済＝注文合計、実在庫＝在庫履歴の合計、履歴の前後数量が連続）
+  ※ 業務上の注意：P013 マスク 実在庫 87 < 引当済 90（欠損 3）
+===== 2-tue.db（2026-12-15 朝の状態）=====
+期間 2026-09-01 〜 2026-12-14（seed 20261213）
+注文: {
+  BACKORDER: 1,
+  CANCELLED: 38,
+  CONFIRMED: 21,
+  PENDING: 2,
+  PICKING: 17,
+  SHIPPED: 750
+}
+履歴: {
+  BACKORDERED: 28,
+  CANCELLED: 38,
+  CHANGE_ACKED: 43,
+  CONFIRMED: 821,
+  CREATED: 829,
+  MODIFIED: 131,
+  PICKING_STARTED: 781,
+  SHIPPED: 750
+}
+在庫履歴: { ADJUST: 13, DAMAGE: 15, RECEIVE: 129, SHIP: 1854 }
+増量修正の拒否（在庫不足）: 0 ／ 再確定で在庫不足のまま: 50
+期末の欠損: P013 欠損3 ／ 未着の発注: 7 件
+パスワードを引き継いだアカウント: 0
+不変条件：異常なし
+在庫自己点検：異常なし（引当済＝注文合計、実在庫＝在庫履歴の合計、履歴の前後数量が連続）
+  ※ 業務上の注意：P013 マスク 実在庫 97 < 引当済 100（欠損 3）
+===== 3-wed.db（2026-12-16 朝の状態）=====
+期間 2026-09-01 〜 2026-12-15（seed 20261213）
+注文: {
+  BACKORDER: 1,
+  CANCELLED: 36,
+  CONFIRMED: 25,
+  PENDING: 1,
+  PICKING: 14,
+  SHIPPED: 769
+}
+履歴: {
+  BACKORDERED: 27,
+  CANCELLED: 36,
+  CHANGE_ACKED: 42,
+  CONFIRMED: 839,
+  CREATED: 846,
+  MODIFIED: 131,
+  PICKING_STARTED: 796,
+  SHIPPED: 769
+}
+在庫履歴: { ADJUST: 13, DAMAGE: 16, RECEIVE: 129, SHIP: 1897 }
+増量修正の拒否（在庫不足）: 0 ／ 再確定で在庫不足のまま: 48
+期末の欠損: P013 欠損3 ／ 未着の発注: 14 件
+パスワードを引き継いだアカウント: 0
+不変条件：異常なし
+在庫自己点検：異常なし（引当済＝注文合計、実在庫＝在庫履歴の合計、履歴の前後数量が連続）
+  ※ 業務上の注意：P013 マスク 実在庫 83 < 引当済 86（欠損 3）
+===== 4-thu.db（2026-12-17 朝の状態）=====
+期間 2026-09-01 〜 2026-12-16（seed 20261213）
+注文: {
+  BACKORDER: 1,
+  CANCELLED: 35,
+  CONFIRMED: 18,
+  PENDING: 3,
+  PICKING: 18,
+  SHIPPED: 783
+}
+履歴: {
+  BACKORDERED: 28,
+  CANCELLED: 35,
+  CHANGE_ACKED: 44,
+  CONFIRMED: 849,
+  CREATED: 858,
+  MODIFIED: 135,
+  PICKING_STARTED: 814,
+  SHIPPED: 783
+}
+在庫履歴: { ADJUST: 13, DAMAGE: 15, RECEIVE: 132, SHIP: 1930 }
+増量修正の拒否（在庫不足）: 0 ／ 再確定で在庫不足のまま: 49
+期末の欠損: P013 欠損3 ／ 未着の発注: 15 件
+パスワードを引き継いだアカウント: 0
+不変条件：異常なし
+在庫自己点検：異常なし（引当済＝注文合計、実在庫＝在庫履歴の合計、履歴の前後数量が連続）
+  ※ 業務上の注意：P013 マスク 実在庫 111 < 引当済 114（欠損 3）
+===== 5-fri.db（2026-12-18 朝の状態）=====
+期間 2026-09-01 〜 2026-12-17（seed 20261213）
+注文: {
+  BACKORDER: 1,
+  CANCELLED: 37,
+  CONFIRMED: 21,
+  PENDING: 2,
+  PICKING: 20,
+  SHIPPED: 794
+}
+履歴: {
+  BACKORDERED: 30,
+  CANCELLED: 37,
+  CHANGE_ACKED: 48,
+  CONFIRMED: 868,
+  CREATED: 875,
+  MODIFIED: 138,
+  PICKING_STARTED: 830,
+  SHIPPED: 794
+}
+在庫履歴: { ADJUST: 13, DAMAGE: 15, RECEIVE: 135, SHIP: 1954 }
+増量修正の拒否（在庫不足）: 0 ／ 再確定で在庫不足のまま: 49
+期末の欠損: P013 欠損3 ／ 未着の発注: 8 件
+パスワードを引き継いだアカウント: 0
+不変条件：異常なし
+在庫自己点検：異常なし（引当済＝注文合計、実在庫＝在庫履歴の合計、履歴の前後数量が連続）
+  ※ 業務上の注意：P013 マスク 実在庫 115 < 引当済 118（欠損 3）

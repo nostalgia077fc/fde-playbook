@@ -1,0 +1,4 @@
+# Windows で clone しても、コンテナ内で動くシェルスクリプトが CRLF にならないようにする
+*.sh text eol=lf
+*.db binary
+*.xlsx binary

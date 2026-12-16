@@ -1,0 +1,9 @@
+# 只管理 docs/ 和 fde-playbook/。其他内容（独立的代码仓库、原始 Word 文件）不提交
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/fde-playbook/
+# 个人资料，不公开
+/docs/08-*
+.DS_Store

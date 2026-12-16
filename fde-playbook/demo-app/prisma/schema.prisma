@@ -1,0 +1,139 @@
+// 東和商事 受注・在庫管理システム —— 数据模型
+// 业务规则来源：../chapters/02-定规则.md
+//
+// 开发阶段用 SQLite（单文件，零配置）。上线时可把 provider 改为 postgresql：
+// 库存占用使用的是"条件 UPDATE"写法，两种数据库语义一致。
+// SQLite 不支持 enum，状态与角色用 String 存储，取值见 src/domain/types.ts。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// 员工账号。role: SALES | WAREHOUSE | WAREHOUSE_LEAD | INVENTORY | MANAGER
+model User {
+  id           Int     @id @default(autoincrement())
+  loginId      String  @unique // ログインID（例：tanaka）
+  passwordHash String  @default("") // scrypt。空 = ログイン不可
+  name         String
+  role         String
+  active       Boolean @default(true)
+
+  ordersAssigned Order[]         @relation("OrderAssignee")
+  orderEvents    OrderEvent[]
+  stockMovements StockMovement[]
+}
+
+model Customer {
+  id      Int     @id @default(autoincrement())
+  code    String  @unique
+  name    String
+  address String
+  orders  Order[]
+}
+
+/// 商品。每个商品只有一种固定管理单位，数量为整数。
+model Product {
+  id          Int    @id @default(autoincrement())
+  code        String @unique // P001 …
+  name        String
+  unit        String // 箱 / 包 / 瓶 / 台
+  packSpec    String @default("") // 5包/箱 等，仅展示
+  unitPrice   Int // 日元，未税
+  safetyStock Int    @default(0) // 低于此数量在早报中提醒
+
+  /// 实物库存：只能通过 StockMovement 改变（缓存值，可与流水核对）
+  onHand    Int @default(0)
+  /// 已承诺：所有「已确认」「备货中」订单明细数量之和。
+  /// 12/10 决定：损坏后允许 committed > onHand（履约缺口），由销售处理。
+  committed Int @default(0)
+
+  orderLines     OrderLine[]
+  stockMovements StockMovement[]
+}
+
+/// 出库订单（订单头：客户、配送地址、希望交货日属于整单）
+model Order {
+  id              Int       @id @default(autoincrement())
+  customerId      Int
+  deliveryAddress String
+  desiredDate     DateTime
+  status          String // PENDING | BACKORDER | CONFIRMED | PICKING | SHIPPED | CANCELLED
+  /// 每次写操作 +1。拣货单印上版本号，发货时必须与最新版本一致。
+  version         Int       @default(1)
+  /// 备货中被修改/取消后为 true，仓库负责人确认前不能发货
+  needsWarehouseAck Boolean @default(false)
+  assigneeId      Int
+  note            String    @default("")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  shippedAt       DateTime?
+
+  customer Customer     @relation(fields: [customerId], references: [id])
+  assignee User         @relation("OrderAssignee", fields: [assigneeId], references: [id])
+  lines    OrderLine[]
+  events   OrderEvent[]
+  stockMovements StockMovement[]
+
+  @@index([status])
+  @@index([desiredDate])
+}
+
+/// 订单明细：商品、数量、单价分别记录
+model OrderLine {
+  id        Int @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  quantity  Int
+  unitPrice Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@unique([orderId, productId])
+}
+
+/// 订单操作履历：谁、何时、做了什么（P0：销售与仓库共享进度）
+model OrderEvent {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  version   Int // 操作后的版本号
+  type      String // CREATED | CONFIRMED | BACKORDERED | MODIFIED | CANCELLED | PICKING_STARTED | CHANGE_ACKED | SHIPPED
+  fromStatus String?
+  toStatus  String
+  reason    String   @default("")
+  detail    String   @default("{}") // JSON：修改前后差异、缺货明细等
+  actorId   Int
+  createdAt DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  actor User  @relation(fields: [actorId], references: [id])
+
+  @@index([orderId])
+}
+
+/// 库存流水（P1：库存变化可追溯）。实物库存 = 所有流水 quantity 之和。
+/// 每条流水的 onHandBefore 等于上一条的 onHandAfter（连续性在 invariants.ts 中检查）。
+model StockMovement {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  type      String // RECEIVE（入库）| SHIP（发货）| DAMAGE（损坏）| ADJUST（盘点调整）
+  quantity  Int // 有符号：入库为正，出库为负
+  /// 12/10 决定：流水显示调整前后的实物数量
+  onHandBefore Int @default(0)
+  onHandAfter  Int @default(0)
+  orderId   Int?
+  reason    String   @default("")
+  actorId   Int
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id])
+  order   Order?  @relation(fields: [orderId], references: [id])
+  actor   User    @relation(fields: [actorId], references: [id])
+
+  @@index([productId])
+}
